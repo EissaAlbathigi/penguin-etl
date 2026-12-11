@@ -3,8 +3,7 @@
 This pipeline summarizes penguin body mass by species and island. It reads a fixed CSV, drops rows with missing species or island and missing, nonnumeric, or nonpositive mass, converts grams to kilograms, and calculates the count and average mass for each group.
 
 ## Architecture
-
-(assets/architecture.png)
+![Architecture diagram](assets/architecture.png)
 
 ## Run locally with Docker
 
@@ -27,7 +26,7 @@ Run all five automated tests inside the image.
 docker run --rm penguin-etl:1.0.0 python -m tests.test_pipeline
 ```
 
-The CSV stays in `output/penguin_summary.csv` on the host. Compare it with (expected/penguin_summary.csv). The sample has 344 observations, of which 2 are rejected and 342 are used to produce 5 summary rows.
+The CSV stays in `output/penguin_summary.csv` on the host. Compare it with [the expected sample result](expected/penguin_summary.csv).. The sample has 344 observations, of which 2 are rejected and 342 are used to produce 5 summary rows.
 
 ## Extra credit
 
