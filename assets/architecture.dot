@@ -1,0 +1,19 @@
+digraph ETL {
+  graph [bgcolor="white", pad=0.25, rankdir=TB, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#e8f3f6", color="#365c70", fontname="DejaVu Sans", margin="0.18,0.10"];
+  edge [color="#365c70", fontname="DejaVu Sans", fontsize=10];
+  input [label="Project sample\ndata/penguins.csv"];
+  subgraph cluster_docker {
+    label="Docker container";
+    style="rounded,dashed";
+    color="#365c70";
+    extract [label="Extract\nRead CSV with pandas"];
+    transform [label="Transform\nReject invalid masses, convert g to kg,\ncount and average by species and island"];
+    load [label="Load\nWrite CSV and SQLite"];
+    extract -> transform [label=" Raw penguin rows"];
+    transform -> load [label=" Grouped counts and averages"];
+  }
+  output [label="Host output/ directory\nCSV and SQLite files persist after exit"];
+  input -> extract [label=" CSV bundled in image"];
+  load -> output [label=" CSV and SQLite via bind mount"];
+}

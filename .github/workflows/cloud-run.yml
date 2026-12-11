@@ -1,0 +1,41 @@
+name: Cloud run and image publication
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  run-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          docker build -t penguin-etl:1.0.0 .
+          docker run --rm penguin-etl:1.0.0 python -m tests.test_pipeline
+      - name: Run pipeline on GitHub's hosted runner
+        run: |
+          mkdir -p output
+          docker run --rm -v "$PWD/output:/app/output" penguin-etl:1.0.0 | tee output/run-log.txt
+          diff -u expected/penguin_summary.csv output/penguin_summary.csv
+      - name: Save run evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: penguin-etl-cloud-output
+          path: output/
+          if-no-files-found: error
+      - name: Publish versioned container image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:1.0.0"
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag penguin-etl:1.0.0 "$image"
+          docker push "$image"
+          echo "Published $image" >> "$GITHUB_STEP_SUMMARY"
