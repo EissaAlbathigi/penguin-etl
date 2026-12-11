@@ -44,5 +44,5 @@ docker run --rm -v "$PWD/output:/app/output" ghcr.io/eissaalbathigi/penguin-etl:
 
 ## Credits
 
-The bundled (https://github.com/allisonhorst/palmerpenguins/blob/main/inst/extdata/penguins.csv) is from *palmerpenguins* by Allison Marie Horst, Alison Presmanes Hill, and Kristen B. Gorman. The data were collected by Kristen B. Gorman and the Palmer Station Long Term Ecological Research Program and are available under CC0. (https://allisonhorst.github.io/palmerpenguins/) and (https://doi.org/10.5281/zenodo.3960218).
+The bundled [Palmer Penguins CSV](https://github.com/allisonhorst/palmerpenguins/blob/main/inst/extdata/penguins.csv) is from *palmerpenguins* by Allison Marie Horst, Alison Presmanes Hill, and Kristen B. Gorman. The data were collected by Kristen B. Gorman and the Palmer Station Long Term Ecological Research Program and are available under CC0. (https://allisonhorst.github.io/palmerpenguins/) and (https://doi.org/10.5281/zenodo.3960218).
 
